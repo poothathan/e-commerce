@@ -1,0 +1,221 @@
+:root {
+    /* //....... Color ........// */
+    --primary-color: #ff3c78;
+    --light-black: rgba(0, 0, 0, 0.89);
+    --black: #000;
+    --white: #fff;
+    --grey: #aaa;
+}
+.web-color{
+    color: var(--primary-color);
+}
+
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.multi_step_form {
+    width: min(90%, 600px); /* fluid: 90% on mobile, max 600px on desktop */
+    background: rgba(56, 56, 56, 0.871);
+    padding: clamp(20px, 5vw, 40px);
+    box-shadow: 0px 15px 40px;
+    border-radius: 12px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2, h3, h6 {
+    text-align: center;
+    /* color: #333; */
+    color: white;
+    font-weight: 600;
+}
+
+.tittle p {
+    text-align: center;
+    /* color: #666; */
+    color: white;
+    font-size: 15px;
+}
+
+/* Progress Bar */
+#progressbar {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    position: relative;
+    counter-reset: step;
+}
+
+#progressbar li {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    /* color: #bbb; */
+    color: white;
+}
+
+#progressbar li.active {
+    /* color: #007bff; */
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+#progressbar li::before {
+    content: counter(step);
+    counter-increment: step;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    display: block;
+    background: #ddd;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+}
+
+#progressbar li.active::before {
+    /* background: #007bff; */
+    background: var(--primary-color);
+}
+
+/* Form Fields */
+fieldset {
+    border: none;
+    display: none;
+}
+
+fieldset:first-of-type {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.code_group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.code_group input {
+    width: 55px;
+    height: 55px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+/* Buttons */
+.action-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    /* background: linear-gradient(to right, #007bff, #00c6ff); */
+    background: var(--primary-color);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+.action-button:hover {
+    /* background: linear-gradient(to right, #0056b3, #007bff); */
+    background: var(--primary-color);
+}
+
+.previous_button {
+    background: linear-gradient(to right, #6c757d, #343a40);
+}
+
+.previous_button:hover {
+    background: linear-gradient(to right, #5a6268, #6c757d);
+}
+
+/* File Upload */
+.custom-file-input {
+    display: none;
+}
+
+.custom-file-label {
+    display: block;
+    padding: 14px;
+    background: #f8f9fa;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.text-white
+{
+    color: white;
+}
+
+.custom-file-label:hover {
+    background: #e9ecef;
+}
+
+.file_added li {
+    list-style: none;
+    margin-top: 5px;
+    font-size: 14px;
+    /* color: #333; */
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    /* Stack progress bar labels vertically on very small screens */
+    #progressbar { flex-direction: column; gap: 10px; }
+    #progressbar li { text-align: left; }
+
+    /* Full-width code inputs */
+    .code_group { flex-wrap: wrap; }
+    .code_group input { flex: 1 1 40px; min-width: 40px; }
+
+    /* Form rows stack */
+    .form-row { display: flex; flex-direction: column; gap: 10px; }
+}
